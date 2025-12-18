@@ -1,0 +1,229 @@
+/* 1. SETUP VARIABLES (The "Brain" of your colors) */
+:root {
+    /* Dark Mode (Default) */
+    --bg-color: #0b0e14;        
+    --text-color: #e0e0e0;      
+    --accent-color: #a855f7;    /* Bright Electric Purple */
+    --nav-bg: #1a1f29;
+    --card-bg: #161b22;
+    --transition-speed: 0.4s;
+}
+
+/* 2. LIGHT MODE OVERRIDES */
+/* This kicks in when JavaScript adds the 'light-mode' class to the body */
+.light-mode {
+    --bg-color: #f8fafc;        
+    --text-color: #1e293b;      
+    --accent-color: #7e22ce;    /* Deep Royal Purple */
+    --nav-bg: #ffffff;
+    --card-bg: #f1f5f9;
+}
+
+/* 3. GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* 4. NAVIGATION BAR */
+nav {
+    background-color: var(--nav-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--accent-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* 5. TOGGLE BUTTON */
+#mode-toggle {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+#mode-toggle:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+/* 6. HERO / HEADER SECTION */
+header {
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #2e1065 100%);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+/* 7. CONTENT SECTIONS */
+main {
+    padding: 40px 10%;
+}
+
+section {
+    margin-bottom: 60px;
+    padding: 30px;
+    border-radius: 15px;
+    background-color: var(--card-bg);
+    transition: background-color var(--transition-speed);
+}
+
+h2 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 2rem;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 15px;
+}
+
+/* 8. LISTS AND TEXT */
+ul {
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+strong {
+    color: var(--accent-color);
+}
+
+/* 9. FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    background-color: var(--nav-bg);
+    margin-top: 50px;
+    border-top: 1px solid var(--accent-color);
+}
+
+/* 10. RESPONSIVE DESIGN (For Mobile Phones) */
+@media (max-width: 768px) {
+    nav { flex-direction: column; gap: 15px; }
+    header h1 { font-size: 2.2rem; }
+    main { padding: 20px 5%; }
+}
+
+h3 {
+    color: var(--accent-color); /* Uses your purple variable */
+    font-size: 1.4rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Timeline Styles */
+.timeline {
+    margin-top: 20px;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 20px;
+}
+
+.time-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* The purple dot on the timeline */
+.time-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.year {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.time-item p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* #impact p {
+    margin-bottom: 20px;
+    background: rgba(168, 85, 247, 0.03);
+    padding: 20px;
+    border-radius: 8px;
+    border-right: 2px solid rgba(168, 85, 247, 0.2);
+    line-height: 1.8;
+}
+
+#impact strong {
+    color: var(--accent-color);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+} */
